@@ -1,0 +1,50 @@
+{
+  "scripts": [
+    "streaming/01_estrutura.sql",
+    "streaming/02_consultas.sql",
+    "kart/01_laboratorio.sql",
+    "jogos/01_estrutura_dados.sql",
+    "jogos/02_consultas.sql"
+  ],
+  "preparar": "USE uc03_streaming; INSERT INTO `Endereço` VALUES(1,'Rua Exemplo','1','Cidade','UF','00000-000');INSERT INTO usuario VALUES(1,'Exemplo','pessoa@example.test','00000000000',1);INSERT INTO estudio VALUES(1,'Estudio');INSERT INTO conteudo VALUES(1,'Titulo','Ficcao',2026,1);INSERT INTO `visualização` VALUES(1,1,1,30);",
+  "casos": [
+    {
+      "descricao": "Streaming: referência válida a conteúdo",
+      "sql": "SELECT COUNT(*) FROM uc03_streaming.`visualização` v JOIN uc03_streaming.conteudo c ON c.id_conteudo=v.conteudo_id",
+      "esperado": "1"
+    },
+    {
+      "descricao": "Kart: dez pilotos preservados",
+      "sql": "SELECT COUNT(*) FROM uc03_kart.Piloto",
+      "esperado": "10"
+    },
+    {
+      "descricao": "Kart: cidades alteradas",
+      "sql": "SELECT COUNT(*) FROM uc03_kart.Etapa WHERE cidade IN ('Salvador','Goiânia')",
+      "esperado": "2"
+    },
+    {
+      "descricao": "Kart: exclusão de patrocinador",
+      "sql": "SELECT COUNT(*) FROM uc03_kart.Patrocinador WHERE nome='Pneus ProDrive'",
+      "esperado": "0"
+    },
+    {
+      "descricao": "Jogos: dez vínculos na biblioteca",
+      "sql": "SELECT COUNT(*) FROM uc03_jogos.Biblioteca",
+      "esperado": "10"
+    },
+    {
+      "descricao": "Jogos: relacionamento N:N de RPGs",
+      "sql": "SELECT COUNT(*) FROM uc03_jogos.Jogo j JOIN uc03_jogos.JogoCategoria jc ON jc.id_jogo=j.id JOIN uc03_jogos.Categoria c ON c.id=jc.id_categoria WHERE c.nome='RPG'",
+      "esperado": "3"
+    },
+    {
+      "descricao": "Jogos: credenciais ausentes",
+      "sql": "SELECT COUNT(*) FROM uc03_jogos.Usuario WHERE senha_hash IS NOT NULL",
+      "esperado": "0"
+    }
+  ],
+  "recusados": [
+    "INSERT INTO uc03_streaming.`visualização` VALUES (2,1,999,30)"
+  ]
+}

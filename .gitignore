@@ -1,0 +1,14 @@
+**/target/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.local.cnf
+*.local.properties
+backups/
+*.log
+*.zip
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
